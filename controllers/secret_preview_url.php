@@ -61,9 +61,12 @@ class SecretPreviewUrl extends Controller
         $userSelector = $this->app->make('helper/form/user_selector');
         $this->set('userSelector', $userSelector);
 
+        $canPreviewAsUser = (bool) (new Checker($page))->canPreviewPageAsUser();
+        $this->set('canPreviewAsUser', $canPreviewAsUser);
+
         /** @var User $u */
         $u = $this->app->make(User::class);
-        $uID = (is_object($u)) ? $u->getUserID() : false;
+        $uID = ($canPreviewAsUser && is_object($u)) ? $u->getUserID() : false;
         $this->set('uID', $uID);
 
         /** @var DateTime $dateTime */
