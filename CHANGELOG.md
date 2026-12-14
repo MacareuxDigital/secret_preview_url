@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.9.1] - 2026-11-19
+## [0.9.1] - 2026-12-14
 
 ### Security
 - Require an active account with page approval permission to open the secret preview dialog and manage Guest links.
