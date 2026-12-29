@@ -16,7 +16,8 @@ use Concrete5cojp\SecretPreviewUrl\Entity\Signature;
 /* @var AssetGroup $selectize */
 /* @var Form $form */
 /* @var UserSelector $userSelector */
-/* @var int $uID */
+/* @var int|false $uID */
+/* @var bool $canPreviewAsUser */
 /* @var DateTimeWidget $dateTime */
 /* @var Token $token */
 /* @var Date $dh */
@@ -42,10 +43,12 @@ if (isset($selectize)) {
 <div class="ccm-ui">
     <form action="<?= h($view->action('add')); ?>" method="post" id="ccm-secret-url-dialog">
         <?= $token->output('add'); ?>
+        <?php if (!empty($canPreviewAsUser)) { ?>
         <div class="form-group">
             <?= $form->label('uID', t('Preview As')); ?>
             <?= $userSelector->quickSelect('uID', $uID); ?>
         </div>
+        <?php } ?>
         <div class="form-group">
             <?= $form->label('preview_date', t('Preview At')); ?>
             <?= $dateTime->datetime('preview_date'); ?>
